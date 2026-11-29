@@ -1,7 +1,8 @@
 {
   "name": "shotrig-cinema-ir",
-  "version": "1.0.0",
-  "description": "Open 8-dimension Cinema IR v1.0 JSON Schema and deterministic 12-model AI video prompt compiler (Veo 3.1, Sora 2, Kling 4.0/3.0, Seedance 2.0/2.5, Wan 3.0, MiniMax H3, MAGI 2, Vidu Q3/Q4, Grok Imagine 1.5, Runway Gen-4.5).",
+  "version": "1.1.0",
+  "mcpName": "com.shotrig/cinema-ir",
+  "description": "Open 8-dimension Cinema IR v1.0 JSON Schema, Agent Skill (SKILL.md), zero-dependency local stdio MCP server, and deterministic 12-model AI video prompt compiler.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://shotrig.com/video-to-prompt",
@@ -9,12 +10,28 @@
     "type": "git",
     "url": "https://github.com/geegl/shotrig-cinema-ir.git"
   },
+  "bin": {
+    "shotrig-cinema-ir": "scripts/validate-and-compile.mjs",
+    "shotrig-cinema-ir-mcp": "scripts/mcp-server.mjs"
+  },
+  "files": [
+    "schema/",
+    "scripts/",
+    "examples/",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "demo": "node scripts/validate-and-compile.mjs examples/briefcase-handoff.cinema-ir.json"
+    "demo": "node scripts/validate-and-compile.mjs examples/briefcase-handoff.cinema-ir.json",
+    "mcp": "node scripts/mcp-server.mjs",
+    "test": "node scripts/smoke-test.mjs"
   },
   "keywords": [
     "video-to-prompt",
     "ai-video",
+    "agent-skills",
+    "mcp-server",
     "json-schema",
     "sora-2",
     "veo-3",
@@ -24,6 +41,7 @@
     "minimax-h3",
     "magi-2",
     "vidu",
+    "grok",
     "runway"
   ]
 }

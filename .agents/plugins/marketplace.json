@@ -1,0 +1,9 @@
+{
+  "name": "shotrig",
+  "plugins": [
+    {
+      "name": "shotrig-cinema-ir",
+      "source": "./"
+    }
+  ]
+}

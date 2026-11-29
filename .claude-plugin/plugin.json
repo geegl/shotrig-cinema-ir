@@ -1,0 +1,13 @@
+{
+  "name": "shotrig-cinema-ir",
+  "version": "1.1.0",
+  "description": "Video-to-prompt Agent Skill (8D Cinema IR v1.0) and zero-dependency 12-model AI video prompt compiler MCP server.",
+  "author": {
+    "name": "ShotRig",
+    "url": "https://shotrig.com"
+  },
+  "homepage": "https://shotrig.com/video-to-prompt",
+  "repository": "https://github.com/geegl/shotrig-cinema-ir",
+  "license": "MIT",
+  "skills": "./skills/"
+}

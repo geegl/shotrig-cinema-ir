@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.shotrig/cinema-ir",
+  "title": "ShotRig Cinema IR Video-to-Prompt Compiler",
+  "description": "Zero-dependency local MCP server that validates 8-dimension Cinema IR JSON and compiles syntax-native video prompts and I2V pairs across 12 AI video models (Veo 3.1, Sora 2, Kling 4.0/3.0, Seedance 2.0/2.5, Wan 3.0, MiniMax H3, MAGI 2, Vidu Q3/Q4, Grok 1.5, Runway Gen-4.5).",
+  "version": "1.1.0",
+  "websiteUrl": "https://shotrig.com/video-to-prompt",
+  "repository": {
+    "url": "https://github.com/geegl/shotrig-cinema-ir",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "shotrig-cinema-ir",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

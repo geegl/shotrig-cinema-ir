@@ -241,6 +241,69 @@ export function compileCinemaIRForModel(ir, model) {
   }
 }
 
+export function compileI2VPair(ir) {
+  const firstBeat = ir.shot_sequence[0];
+  const stateLocks = [
+    ir.subject_prop_state.character_count_lock,
+    ...(ir.subject_prop_state.ownership_bindings || []),
+    ...(ir.subject_prop_state.state_variants || []),
+  ]
+    .filter(Boolean)
+    .join('. ');
+  const landmarks = (ir.spatial_topology.spatial_landmarks || []).join(', ');
+  const startFramePrompt = `Static frame-1 cinema still (${ir.aspect_ratio}), zero motion blur. ${firstBeat?.shot_size || ir.camera_optical.shot_size_dominant}, ${ir.camera_optical.angle}, ${ir.camera_optical.optical_behavior}. ${stateLocks}. Setting landmarks: ${landmarks || ir.spatial_topology.screen_direction}. Lighting & texture: ${ir.lighting_surface.key_light_motivation}; ${ir.lighting_surface.color_palette_anchor}; ${ir.lighting_surface.surface_texture_budget}. Clean frame: ${ir.negative_anti_drift.clean_frame_deliverable}.`;
+
+  const motionSteps = ir.shot_sequence
+    .map((b) => `[${b.time_range}] ${b.camera_motion}; ${b.primary_action} (${b.transition_out})`)
+    .join(' ');
+  const motionPrompt = `Animate from start frame (${ir.duration_sec}s, preserve frame-1 subject & prop identity): ${motionSteps} Maintain ${ir.spatial_topology.screen_direction} (${ir.spatial_topology.axis_side}). Avoid: ${(ir.negative_anti_drift.anti_cloning_and_reset || []).join('; ')}.`;
+
+  const sfx = (ir.soundscape_6_layer.foreground_sfx || []).join('; ') || 'none';
+  const audioCueSummary = `Dialogue: ${ir.soundscape_6_layer.dialogue_policy} | SFX: ${sfx} | Room tone: ${ir.soundscape_6_layer.room_tone_ambience} | Music: ${ir.soundscape_6_layer.music_cue} | Transition: ${ir.soundscape_6_layer.audio_transition}`;
+
+  return {
+    recommendedModels: 'Midjourney v7 / FLUX / Nano Banana (Frame 1) -> Kling 4.0 (<=30s) / Kling 3.0 (<=15s) / Seedance 2.5 (<=30s) / Veo 3.1 (<=8s) / Runway Gen-4.5 I2V',
+    startFramePrompt,
+    motionPrompt,
+    audioCueSummary,
+  };
+}
+
+export function estimateShotComplexity(ir) {
+  const beatCount = Array.isArray(ir.shot_sequence) ? ir.shot_sequence.length : 0;
+  const duration = Number(ir.duration_sec) || 0;
+  const declaredTier = ir.production_feasibility?.complexity_tier || (beatCount >= 4 || duration > 15 ? 'high_craft' : beatCount >= 2 || duration > 8 ? 'mid' : 'lean');
+  const modelLimits = {
+    veo: 8,
+    runway: 10,
+    seedance2: 15,
+    minimax_h3: 15,
+    grok: 15,
+    vidu: 16,
+    sora2: 20,
+    kling: 30,
+    seedance: 30,
+    wan3: 30,
+    magi2: 30,
+  };
+  const singlePassCompatible = Object.entries(modelLimits)
+    .filter(([, maxSec]) => duration <= maxSec)
+    .map(([m]) => m);
+  const needsSegmentation = Object.entries(modelLimits)
+    .filter(([, maxSec]) => duration > maxSec)
+    .map(([m, maxSec]) => `${m} (caps at ${maxSec}s)`);
+  return {
+    complexity_tier: declaredTier,
+    duration_sec: duration,
+    beat_count: beatCount,
+    single_pass_compatible_models: singlePassCompatible,
+    needs_segmentation_models: needsSegmentation,
+    primary_failure_risks: ir.production_feasibility?.primary_failure_risks || [],
+    empirical_cost_calculator_url: `https://shotrig.com/calculator?tier=${declaredTier}`,
+    live_video_to_ir_url: 'https://shotrig.com/video-to-prompt',
+  };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const inputFile = process.argv[2];
   const requestedModel = process.argv[3] || 'all';

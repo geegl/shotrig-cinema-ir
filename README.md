@@ -1,65 +1,96 @@
-# ShotRig Cinema IR v1.0 — Open Video-to-Prompt JSON Schema & 12-Model Compiler
+# ShotRig Cinema IR v1.0 (`video-to-prompt` Skill · Open Schema · Local MCP)
 
-**Cinema IR v1.0** is an open, model-agnostic **8-dimension JSON Schema** for representing reference video shots (camera optics, 180-degree spatial topology, prop ownership, lighting, 6-layer synchronized soundscapes, and anti-drift locks) and deterministically compiling one JSON file into native prompt syntax for **12 AI video models** with zero extra LLM calls.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![skills.sh](https://skills.sh/b/geegl/shotrig-cinema-ir)](https://skills.sh/geegl/shotrig-cinema-ir)
 
-- **Try the live Video to Prompt extractor (no login required, zero video retention):** [https://shotrig.com/video-to-prompt](https://shotrig.com/video-to-prompt)
-- **ShotRig Studio & empirical AI filmmaking benchmarks:** [https://shotrig.com](https://shotrig.com)
+**Open 8-Dimension Video-to-Prompt JSON Schema, Agent Skill (`SKILL.md`), zero-dependency 12-model compiler CLI, and offline `stdio` MCP Server** maintained by **[ShotRig](https://shotrig.com)** — the AI cinema benchmark studio and [Video to Prompt Generator](https://shotrig.com/video-to-prompt).
 
----
-
-## Why an Intermediate Representation (IR) Instead of Raw Captioning?
-
-Frame-grid video-to-prompt captioners sample 3–5 silent thumbnails and emit vague adjectives. That strips out camera velocity, screen-direction axis, hand-to-prop ownership, and acoustic beat cuts—causing duplicate props, axis jumps, and involuntary mouth drift when regenerated.
-
-**Cinema IR v1.0** separates video analysis from model-specific syntax:
-
-1. **Extract once** into strict JSON (`schema/cinema-ir-v1.schema.json`) capturing synchronized audio and visual structure.
-2. **Compile deterministically** into native prompt syntax across 12 late-2026 video models, CSV shot sheets, or decoupled Image-to-Video (I2V) Start-Frame + Motion pairs.
+> **Need automated synchronized audio + visual extraction from a raw MP4, MOV, WebM, or public YouTube URL into Cinema IR JSON?**  
+> Try the live zero-login extractor at **[shotrig.com/video-to-prompt](https://shotrig.com/video-to-prompt)** (zero video retention, browser keyframe strip, JSON/CSV shot sheet, and I2V Start-Frame + Motion pair).
 
 ---
 
-## Supported Target Models (Verified Late-2026 Specs)
+## Install in 5 Seconds
 
-| Model ID | Target Model | Verified Window / Refs | Native Output Structure |
-| :--- | :--- | :--- | :--- |
-| `universal` | Universal (Any Model) | Any | Structured optical + spatial + 6-layer audio prose |
-| `veo` | Google Veo 3.1 / 3 Fast | `<=8s` · Native audio | Optical prose + `<=2` foreground SFX + dialogue/silence lock |
-| `sora2` | OpenAI Sora 2 | `<=20s` · Native audio | Cinematographer shot brief + physics-cause prompting |
-| `kling` | Kling 4.0 / 3.0 | `<=30s` (4.0) · `<=15s` (3.0) | Positive + Negative split + Omni Reference mapping |
-| `seedance2` | Seedance 2.0 (Std / Fast) | `<=15s` · 12 refs | Holistic prose + `@Image_N` inline citations |
-| `seedance` | Seedance 2.5 | `<=30s` · 50 refs | Integer `[0s]` beat script + `@Image_N` / `@Video_N` / `@Audio_N` |
-| `wan3` | Wan 3.0 (Alibaba) | `<=30s` · 20 refs · Audio | 5-layer formula + Reference Citations + Negative Prompts |
-| `minimax_h3` | MiniMax H3 (Hailuo) | `5-15s` · 12 refs · 2K stereo | `[0s-Xs]` timecodes + Omni-Reference + visually implied audio |
-| `magi2` | MAGI 2 (Sand.ai) | `<=30s` · 20 refs · 1080p/25fps | Numbered chunks with explicit end-states + end-to-end audio |
-| `vidu` | Vidu Q3 / Q4 Preview | `1-16s` · 15 img + 3 audio | `@1 / @2` reference bindings + positive-only visual brief |
-| `grok` | Grok Imagine Video 1.5 | `<=15s` · 14 refs · `+2-10s` ext | Camera-first natural prose + image/voice ref slots |
-| `runway` | Runway Gen-4.5 / Gen-4 | `<=10s` | Decoupled Keyframe Reference Brief + Motion Directive |
-
----
-
-## Quick Start (Zero Dependencies, Node 20+)
-
+### 1. As an AI Agent Skill (Claude Code, Codex CLI, Cursor, Gemini CLI, OpenClaw, Windsurf, Copilot)
 ```bash
-git clone https://github.com/geegl/shotrig-cinema-ir.git
-cd shotrig-cinema-ir
+npx skills add geegl/shotrig-cinema-ir
+```
+Or via Claude Code self-hosted marketplace:
+```text
+/plugin marketplace add geegl/shotrig-cinema-ir
+```
 
-# Validate the example Cinema IR JSON and compile for all 12 models:
+### 2. As a Local Zero-Dependency MCP Server (`stdio`, Zero API Keys, Zero Network)
+```json
+{
+  "mcpServers": {
+    "shotrig-cinema-ir": {
+      "command": "node",
+      "args": ["/path/to/shotrig-cinema-ir/scripts/mcp-server.mjs"]
+    }
+  }
+}
+```
+Or run via Docker (non-root `node:22-alpine`, zero secrets):
+```bash
+docker build -t shotrig-cinema-ir . && docker run -i --rm shotrig-cinema-ir
+```
+
+**Exposed MCP Tools (4):**
+- `validate_cinema_ir` — validate an 8-dimension Cinema IR v1.0 JSON object.
+- `compile_video_prompt` — compile syntax-native prompts across **12 AI video models** (`universal`, `veo`, `sora2`, `kling`, `seedance2`, `seedance`, `wan3`, `minimax_h3`, `magi2`, `vidu`, `grok`, `runway`, or `all`).
+- `compile_i2v_pair` — split Cinema IR into a zero-motion static Frame-1 prompt + camera/subject motion prompt + 6-layer audio cue summary.
+- `estimate_shot_complexity` — classify `lean | mid | high_craft` tier and check single-pass duration caps across all 12 generators.
+
+### 3. As a Zero-Dependency CLI
+```bash
 npm run demo
-
-# Compile for a single model target (e.g. sora2, kling, veo, vidu, magi2):
-node scripts/validate-and-compile.mjs examples/briefcase-handoff.cinema-ir.json sora2
+npm test
+node scripts/validate-and-compile.mjs examples/briefcase-handoff.cinema-ir.json kling
 ```
 
 ---
 
-## Repository Layout
+## Why Cinema IR v1.0 Exists
 
-- [`schema/cinema-ir-v1.schema.json`](schema/cinema-ir-v1.schema.json) — JSON Schema (Draft 2020-12) for the 8-dimension Cinema IR contract
-- [`scripts/validate-and-compile.mjs`](scripts/validate-and-compile.mjs) — Zero-dependency validator & deterministic 12-model compiler
-- [`examples/briefcase-handoff.cinema-ir.json`](examples/briefcase-handoff.cinema-ir.json) — Reproducible 6-second multi-beat Cinema IR example
+Most video-to-prompt tools only sample 5–6 static frames and emit vague prose (*"cinematic, 4k, moody lighting"*), causing camera axis flips, prop hand-swaps, character cloning, and broken audio sync across rerolls.
+
+ShotRig separates **what physically happens in the shot** (an 8-dimension intermediate representation in [`schema/cinema-ir.v1.schema.json`](schema/cinema-ir.v1.schema.json)) from **target model prompt dialect**:
+
+1. `shot_sequence` — timestamped beats with max 1 primary camera move per beat
+2. `camera_optical` — dominant shot size, angle, POV, dolly parallax vs optical focal behavior
+3. `spatial_topology` — screen direction, 180-degree axis side, anchored spatial landmarks
+4. `subject_prop_state` — exact character count lock, hand-to-prop ownership bindings, state persistence, multimodal reference slots
+5. `lighting_surface` — motivated key light, color palette anchor, exposure contrast, surface texture budget
+6. `soundscape_6_layer` — dialogue policy (`none | single_mouth_lock | off_screen_vo | multi_speaker_warning`), foreground SFX, room tone, music cue, audio transition
+7. `negative_anti_drift` — negative performance locks, anti-cloning/reset rules, clean-frame deliverable
+8. `production_feasibility` — `lean | mid | high_craft` complexity tier, failure risks, model compatibility warnings
+
+## Supported 12 AI Video Model Compilers
+
+- **Universal** (`universal`)
+- **Google Veo 3.1** (`veo`, <=8s, native audio)
+- **OpenAI Sora 2** (`sora2`, <=20s, physics-cause brief + native audio)
+- **Kling 4.0 / 3.0** (`kling`, 30s / 15s, separate Positive + Negative blocks + Omni Refs)
+- **Seedance 2.0 Standard / Fast** (`seedance2`, <=15s, up to 12 `@Image_N` refs)
+- **Seedance 2.5** (`seedance`, <=30s, `[0s]` timestamped + up to 50 `@Image_N` refs)
+- **Wan 3.0 (Alibaba)** (`wan3`, <=30s, up to 20 refs)
+- **MiniMax H3 (Hailuo)** (`minimax_h3`, 5–15s, 2K stereo, 12 Omni-Refs)
+- **MAGI 2 (Sand.ai)** (`magi2`, <=30s, chunked 1080p/25fps, 20 refs)
+- **Vidu Q3 / Q4 Preview** (`vidu`, 1–16s, positive-only, `@1/@2` refs)
+- **Grok Imagine Video 1.5** (`grok`, <=15s base + 2–10s extend, 14 refs)
+- **Runway Gen-4.5 / Gen-4** (`runway`, <=10s, Keyframe Reference + Motion split)
 
 ---
 
+## Ecosystem Links
+
+- Live Video-to-Prompt Workbench (Zero Video Retention): https://shotrig.com/video-to-prompt
+- ShotRig Cinema Benchmark Studio: https://shotrig.com
+- Empirical Retry-Cost Calculator (615 open AI film projects): https://shotrig.com/calculator
+- AI Video Commercial Rights & Privacy Matrix: https://shotrig.com/matrix
+
 ## License
 
-MIT License — see [`LICENSE`](LICENSE). Maintained by [ShotRig](https://shotrig.com) (Elechimp LLC).
+MIT — see [LICENSE](LICENSE).
