@@ -1,0 +1,95 @@
+{
+  "title": "Rainy Night Briefcase Handoff (Single Prop & Wet-State Lock)",
+  "duration_sec": 6,
+  "aspect_ratio": "16:9",
+  "shot_sequence": [
+    {
+      "beat_index": 1,
+      "time_range": "0s-3s",
+      "duration_sec": 3,
+      "shot_size": "Medium Two-Shot",
+      "camera_motion": "50mm slow dolly-in along a locked eye-level track",
+      "primary_action": "A rain-soaked courier on frame left extends one weathered dark leather briefcase with a single brass latch toward a trench-coated contact on frame right",
+      "transition_out": "Briefcase handle passes cleanly across frame center"
+    },
+    {
+      "beat_index": 2,
+      "time_range": "3s-6s",
+      "duration_sec": 3,
+      "shot_size": "Medium Close-Up",
+      "camera_motion": "Dolly-in settles to a locked hold as the grip transfers",
+      "primary_action": "The contact grips the single brass-latch briefcase with his right hand while the courier releases cleanly; both keep their mouths closed in tense silence",
+      "transition_out": "Hold on locked eye contact under falling rain"
+    }
+  ],
+  "camera_optical": {
+    "shot_size_dominant": "Medium Two-Shot",
+    "angle": "Eye-level",
+    "pov_mode": "Objective third-person",
+    "optical_behavior": "50mm spherical lens at T2.0; crisp rain streaks in practical backlight with soft brick-alley falloff",
+    "camera_motion_rule": "Smooth constant-speed slow dolly-in settling to a static hold; zero whip-pan or axis cross"
+  },
+  "spatial_topology": {
+    "screen_direction": "Left-to-right prop transfer along a locked 180-degree line",
+    "axis_side": "Camera stays strictly on the south alley side; courier remains frame left, contact remains frame right",
+    "spatial_landmarks": [
+      "Wet brick wall on frame left",
+      "Warm sodium streetlamp overhead center-back",
+      "Puddled cobblestone curb along bottom edge"
+    ]
+  },
+  "subject_prop_state": {
+    "character_count_lock": "EXACTLY TWO adult men in frame",
+    "ownership_bindings": [
+      "EXACTLY ONE weathered dark leather briefcase with brass latch transfers from courier right hand to contact right hand",
+      "Charcoal wool overcoat belongs exclusively to courier (frame left)",
+      "Olive rain trench coat and dark fedora belong exclusively to contact (frame right)"
+    ],
+    "state_variants": [
+      "Both coats and hair remain continuously rain-dampened with beaded droplets throughout 0s-6s"
+    ],
+    "asset_slot_map": [
+      "Courier character sheet (wet charcoal overcoat)",
+      "Contact character sheet (olive trench coat + dark fedora)",
+      "Single weathered leather briefcase with brass latch"
+    ]
+  },
+  "lighting_surface": {
+    "key_light_motivation": "Overhead sodium-amber streetlamp three-quarter backlight with cool wet-alley ambient fill",
+    "color_palette_anchor": "Muted sodium amber highlights against wet slate and deep obsidian shadows",
+    "exposure_contrast_note": "High-contrast nocturnal exposure preserving raindrop speculars without crushing wool texture",
+    "surface_texture_budget": "Matte wet wool fibers, slick leather grain, fine rain streaks, damp brick mortar"
+  },
+  "soundscape_6_layer": {
+    "dialogue_policy": "none",
+    "foreground_sfx": [
+      "Soft leather creak and metallic brass-latch click during handoff",
+      "Steady rain pattering on trench fabric and wet pavement"
+    ],
+    "room_tone_ambience": "Quiet nocturnal brick-alley rain hush with faint distant traffic",
+    "music_cue": "None",
+    "audio_transition": "Continuous uninterrupted rain bed across the 3s handoff beat"
+  },
+  "negative_anti_drift": {
+    "character_restraints": [
+      "Closed-mouth silence lock; zero involuntary lip movement or phantom speech",
+      "No extra hands, duplicate fingers, or background bystanders"
+    ],
+    "anti_cloning_and_reset": [
+      "Never duplicate the briefcase; coats must not dry out between beats"
+    ],
+    "clean_frame_deliverable": "No text overlays, watermarks, subtitles, or UI chrome",
+    "style_exclusions": [
+      "No neon cyberpunk glow, no glossy CGI plastic skin"
+    ]
+  },
+  "production_feasibility": {
+    "complexity_tier": "mid",
+    "primary_failure_risks": [
+      "Prop duplication during handoff",
+      "Involuntary mouth drift on silent close-ups"
+    ],
+    "recommended_models": ["veo", "sora2", "kling", "seedance", "wan3", "magi2"],
+    "boundary_warnings": []
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shotrig.com/schemas/cinema-ir-v1.schema.json",
+  "title": "ShotRig Cinema IR v1.0",
+  "description": "Open 8-dimension video-to-prompt intermediate representation (Cinema IR) capturing synchronized camera optics, 180-degree spatial topology, prop ownership, lighting, 6-layer soundscape, and anti-drift locks for deterministic multi-model compilation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "duration_sec",
+    "aspect_ratio",
+    "shot_sequence",
+    "camera_optical",
+    "spatial_topology",
+    "subject_prop_state",
+    "lighting_surface",
+    "soundscape_6_layer",
+    "negative_anti_drift",
+    "production_feasibility"
+  ],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "duration_sec": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
+    "aspect_ratio": { "type": "string", "pattern": "^[0-9]+:[0-9]+$" },
+    "shot_sequence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "beat_index",
+          "time_range",
+          "duration_sec",
+          "shot_size",
+          "camera_motion",
+          "primary_action",
+          "transition_out"
+        ],
+        "properties": {
+          "beat_index": { "type": "integer", "minimum": 1 },
+          "time_range": { "type": "string", "minLength": 2 },
+          "duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+          "shot_size": { "type": "string", "minLength": 1 },
+          "camera_motion": { "type": "string", "minLength": 1 },
+          "primary_action": { "type": "string", "minLength": 1 },
+          "transition_out": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "camera_optical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shot_size_dominant",
+        "angle",
+        "pov_mode",
+        "optical_behavior",
+        "camera_motion_rule"
+      ],
+      "properties": {
+        "shot_size_dominant": { "type": "string", "minLength": 1 },
+        "angle": { "type": "string", "minLength": 1 },
+        "pov_mode": { "type": "string", "minLength": 1 },
+        "optical_behavior": { "type": "string", "minLength": 1 },
+        "camera_motion_rule": { "type": "string", "minLength": 1 }
+      }
+    },
+    "spatial_topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["screen_direction", "axis_side", "spatial_landmarks"],
+      "properties": {
+        "screen_direction": { "type": "string", "minLength": 1 },
+        "axis_side": { "type": "string", "minLength": 1 },
+        "spatial_landmarks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "subject_prop_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_count_lock",
+        "ownership_bindings",
+        "state_variants",
+        "asset_slot_map"
+      ],
+      "properties": {
+        "character_count_lock": { "type": "string", "minLength": 1 },
+        "ownership_bindings": { "type": "array", "items": { "type": "string" } },
+        "state_variants": { "type": "array", "items": { "type": "string" } },
+        "asset_slot_map": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "lighting_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_light_motivation",
+        "color_palette_anchor",
+        "exposure_contrast_note",
+        "surface_texture_budget"
+      ],
+      "properties": {
+        "key_light_motivation": { "type": "string", "minLength": 1 },
+        "color_palette_anchor": { "type": "string", "minLength": 1 },
+        "exposure_contrast_note": { "type": "string", "minLength": 1 },
+        "surface_texture_budget": { "type": "string", "minLength": 1 }
+      }
+    },
+    "soundscape_6_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dialogue_policy",
+        "foreground_sfx",
+        "room_tone_ambience",
+        "music_cue",
+        "audio_transition"
+      ],
+      "properties": {
+        "dialogue_policy": {
+          "type": "string",
+          "enum": ["none", "single_mouth_lock", "off_screen_vo", "multi_speaker_warning"]
+        },
+        "foreground_sfx": { "type": "array", "items": { "type": "string" } },
+        "room_tone_ambience": { "type": "string" },
+        "music_cue": { "type": "string" },
+        "audio_transition": { "type": "string" }
+      }
+    },
+    "negative_anti_drift": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_restraints",
+        "anti_cloning_and_reset",
+        "clean_frame_deliverable",
+        "style_exclusions"
+      ],
+      "properties": {
+        "character_restraints": { "type": "array", "items": { "type": "string" } },
+        "anti_cloning_and_reset": { "type": "array", "items": { "type": "string" } },
+        "clean_frame_deliverable": { "type": "string" },
+        "style_exclusions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "production_feasibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complexity_tier",
+        "primary_failure_risks",
+        "recommended_models",
+        "boundary_warnings"
+      ],
+      "properties": {
+        "complexity_tier": { "type": "string", "enum": ["lean", "mid", "high_craft"] },
+        "primary_failure_risks": { "type": "array", "items": { "type": "string" } },
+        "recommended_models": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "universal",
+              "veo",
+              "sora2",
+              "kling",
+              "seedance2",
+              "seedance",
+              "wan3",
+              "minimax_h3",
+              "magi2",
+              "vidu",
+              "grok",
+              "runway"
+            ]
+          }
+        },
+        "boundary_warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
