@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/geegl/shotrig-cinema-ir)](https://skills.sh/geegl/shotrig-cinema-ir)
+[![ShotRig Cinema IR MCP server](https://glama.ai/mcp/servers/geegl/shotrig-cinema-ir/badges/score.svg)](https://glama.ai/mcp/servers/geegl/shotrig-cinema-ir)
 
 **Open 8-Dimension Video-to-Prompt JSON Schema, Agent Skill (`SKILL.md`), zero-dependency 12-model compiler CLI, and offline `stdio` MCP Server** maintained by **[ShotRig](https://shotrig.com)** — the AI cinema benchmark studio and [Video to Prompt Generator](https://shotrig.com/video-to-prompt).
 
@@ -84,11 +85,16 @@ ShotRig separates **what physically happens in the shot** (an 8-dimension interm
 
 ---
 
+## Try Online on Glama & Remote MCP
+
+- **Glama MCP Server Listing**: Inspect tool schemas, check quality scores, or test the server online in [MCP Inspector](https://glama.ai/mcp/inspector) via **[glama.ai/mcp/servers/geegl/shotrig-cinema-ir](https://glama.ai/mcp/servers/geegl/shotrig-cinema-ir)**.
+- **Hosted Remote Streamable HTTP MCP**: Connect directly with zero API key at `https://shotrig.com/api/mcp` ([Official MCP Registry `com.shotrig/cinema-ir`](https://registry.modelcontextprotocol.io/v0/servers?search=com.shotrig) · [Glama Connector](https://glama.ai/mcp/connectors/com.shotrig/cinema-ir)).
+
 ## Ecosystem Links
 
 - Live Video-to-Prompt Workbench (Zero Video Retention): https://shotrig.com/video-to-prompt
 - ShotRig Cinema Benchmark Studio: https://shotrig.com
-- Empirical Retry-Cost Calculator (615 open AI film projects): https://shotrig.com/calculator
+- Empirical Retry-Cost Calculator (949 open AI film projects): https://shotrig.com/calculator
 - AI Video Commercial Rights & Privacy Matrix: https://shotrig.com/matrix
 
 ## License
