@@ -3,7 +3,7 @@
   "name": "com.shotrig/cinema-ir",
   "title": "ShotRig Cinema IR Video-to-Prompt Compiler",
   "description": "Compile 8D Cinema IR prompts across 12 AI video models, audit rights, and estimate usable-min cost.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://shotrig.com/video-to-prompt",
   "repository": {
     "url": "https://github.com/geegl/shotrig-cinema-ir",

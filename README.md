@@ -1,10 +1,10 @@
-# ShotRig Cinema IR v1.0 (`video-to-prompt` Skill · Open Schema · Local MCP)
+# ShotRig Cinema IR v1.2 (`4 Agent Skills` · Open 8D Schema · Local & Remote MCP)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/geegl/shotrig-cinema-ir)](https://skills.sh/geegl/shotrig-cinema-ir)
 [![ShotRig Cinema IR MCP server](https://glama.ai/mcp/servers/geegl/shotrig-cinema-ir/badges/score.svg)](https://glama.ai/mcp/servers/geegl/shotrig-cinema-ir)
 
-**Open 8-Dimension Video-to-Prompt JSON Schema, Agent Skill (`SKILL.md`), zero-dependency 12-model compiler CLI, and offline `stdio` MCP Server** maintained by **[ShotRig](https://shotrig.com)** — the AI cinema benchmark studio and [Video to Prompt Generator](https://shotrig.com/video-to-prompt).
+**Open 8-Dimension Video-to-Prompt JSON Schema, 4 Agent Skills (`SKILL.md`), zero-dependency 12-model compiler CLI, and offline `stdio` + hosted Streamable HTTP MCP Server** maintained by **[ShotRig](https://shotrig.com)** — the AI cinema benchmark studio and [Video to Prompt Generator](https://shotrig.com/video-to-prompt).
 
 > **Need automated synchronized audio + visual extraction from a raw MP4, MOV, WebM, or public YouTube URL into Cinema IR JSON?**  
 > Try the live zero-login extractor at **[shotrig.com/video-to-prompt](https://shotrig.com/video-to-prompt)** (zero video retention, browser keyframe strip, JSON/CSV shot sheet, and I2V Start-Frame + Motion pair).
@@ -13,14 +13,27 @@
 
 ## Install in 5 Seconds
 
-### 1. As an AI Agent Skill (Claude Code, Codex CLI, Cursor, Gemini CLI, OpenClaw, Windsurf, Copilot)
+### 1. As AI Agent Skills (4 Skills · Claude Code, Codex CLI, Cursor, Gemini CLI, OpenClaw, Windsurf, Copilot)
 ```bash
+# Install all 4 skills at once
 npx skills add geegl/shotrig-cinema-ir
+
+# Or install a single focused skill
+npx skills add geegl/shotrig-cinema-ir --skill video-to-prompt
+npx skills add geegl/shotrig-cinema-ir --skill ai-video-prompt-compiler
+npx skills add geegl/shotrig-cinema-ir --skill ai-video-cost-estimator
+npx skills add geegl/shotrig-cinema-ir --skill ai-video-rights-audit
 ```
 Or via Claude Code self-hosted marketplace:
 ```text
 /plugin marketplace add geegl/shotrig-cinema-ir
 ```
+
+**Included Agent Skills (`skills/`):**
+1. [`video-to-prompt`](skills/video-to-prompt/SKILL.md) — Deconstruct reference videos into 8D Cinema IR v1.0 JSON without camera drift or prop resets.
+2. [`ai-video-prompt-compiler`](skills/ai-video-prompt-compiler/SKILL.md) — Compile one Cinema IR JSON into native syntax across 12 AI video models + I2V Start-Frame/Motion pairs.
+3. [`ai-video-cost-estimator`](skills/ai-video-cost-estimator/SKILL.md) — Estimate realistic usable-minute AI video budgets calibrated on 949 empirical AI film projects (median 273 renders/short).
+4. [`ai-video-rights-audit`](skills/ai-video-rights-audit/SKILL.md) — Audit commercial ownership, default NDA input-training opt-out, and disclosure rules across 10 AI video generators.
 
 ### 2. As a Local Zero-Dependency MCP Server (`stdio`, Zero API Keys, Zero Network)
 ```json
@@ -80,8 +93,8 @@ ShotRig separates **what physically happens in the shot** (an 8-dimension interm
 - **MiniMax H3 (Hailuo)** (`minimax_h3`, 5–15s, 2K stereo, 12 Omni-Refs)
 - **MAGI 2 (Sand.ai)** (`magi2`, <=30s, chunked 1080p/25fps, 20 refs)
 - **Vidu Q3 / Q4 Preview** (`vidu`, 1–16s, positive-only, `@1/@2` refs)
-- **Grok Imagine Video 1.5** (`grok`, <=15s base + 2–10s extend, 14 refs)
-- **Runway Gen-4.5 / Gen-4** (`runway`, <=10s, Keyframe Reference + Motion split)
+- **Grok Imagine 1.5** (`grok`, <=15s base + 2–10s extend, 14 refs)
+- **Runway Gen-4.5** (`runway`, <=10s, Keyframe Reference + Motion split, no native audio)
 
 ---
 
