@@ -1,16 +1,16 @@
 ---
 name: video-to-prompt
-description: Deconstruct reference videos into the open 8-dimension ShotRig Cinema IR v1.0 JSON schema and compile syntax-native prompts across 12 AI video models (Veo 3.1, Sora 2, Kling 4.0/3.0, Seedance 2.0/2.5, Wan 3.0, MiniMax H3, MAGI 2, Vidu Q3/Q4, Grok Imagine 1.5, Runway Gen-4.5) plus I2V Start-Frame + Motion pairs. Use when turning a reference video, storyboard, or shot brief into production-ready AI video prompts without camera drift or prop resets.
+description: Deconstruct reference videos into the open 8-dimension ShotRig Cinema IR v1.0 JSON schema and compile syntax-native prompts across 11 active AI video models (Veo 3.1, Kling 4.0/3.0, Seedance 2.0/2.5, Wan 3.0, MiniMax H3, MAGI 2, Vidu Q3/Q4, Grok Imagine 1.5, Runway Gen-4.5) plus I2V Start-Frame + Motion pairs. Use when turning a reference video, storyboard, or shot brief into production-ready AI video prompts without camera drift or prop resets.
 license: MIT
 metadata:
   author: ShotRig
-  version: "1.2.0"
+  version: "1.2.1"
   homepage: "https://shotrig.com/video-to-prompt"
 ---
 
 # ShotRig Video-to-Prompt & Cinema IR Deconstructor
 
-Turn any reference video or director's shot brief into a structured **8-dimension Cinema IR v1.0 JSON** and compile model-native prompts across **12 AI video generators** — eliminating vague "cinematic, 4k" fluff, camera axis flips, prop hand-swaps, and audio/lip-sync drift.
+Turn any reference video or director's shot brief into a structured **8-dimension Cinema IR v1.0 JSON** and compile model-native prompts across **11 active AI video generators** — eliminating vague "cinematic, 4k" fluff, camera axis flips, prop hand-swaps, and audio/lip-sync drift.
 
 > **Need automated synchronized audio + frame extraction from a raw MP4, MOV, WebM, or public YouTube URL?**  
 > Run the free zero-login extractor at **[shotrig.com/video-to-prompt](https://shotrig.com/video-to-prompt)** (zero video retention, browser keyframe strip, JSON/CSV shot sheet, and I2V Start-Frame + Motion pair).
@@ -20,7 +20,7 @@ Turn any reference video or director's shot brief into a structured **8-dimensio
 ## Workflow
 
 ### Step 1 — Build or Import an 8-Dimension Cinema IR v1.0 JSON
-Ensure the shot specification locks all 8 dimensions (see `schema/cinema-ir.v1.schema.json` or `references/models-12.md`):
+Ensure the shot specification locks all 8 dimensions (see `schema/cinema-ir-v1.schema.json`, `examples/briefcase-handoff.cinema-ir.json`, or `references/models-12.md`):
 
 1. **Shot Sequence (`shot_sequence`)**: Timestamped beats (`time_range`, `duration_sec`, `shot_size`, `camera_motion`, `primary_action`, `transition_out`). Max **1 primary camera move per beat**.
 2. **Camera & Optical Psychology (`camera_optical`)**: Dominant shot size, angle, POV mode, true dolly parallax vs optical focal length, motion rule.
@@ -36,13 +36,12 @@ Ensure the shot specification locks all 8 dimensions (see `schema/cinema-ir.v1.s
 - **Offline Local CLI (zero dependencies)**:
 
 ```bash
-# Compile for all 12 AI video models
+# Compile for all 11 active AI video models
 node scripts/validate-and-compile.mjs examples/briefcase-handoff.cinema-ir.json all
 
 # Or target one specific generator
 node scripts/validate-and-compile.mjs shot.cinema-ir.json kling
 node scripts/validate-and-compile.mjs shot.cinema-ir.json veo
-node scripts/validate-and-compile.mjs shot.cinema-ir.json sora2
 node scripts/validate-and-compile.mjs shot.cinema-ir.json seedance
 ```
 
@@ -55,8 +54,8 @@ Always query `list_supported_video_models` on `https://shotrig.com/api/mcp` (or 
 - **<=10s**: Runway Gen-4.5 (`runway`, Keyframe + Motion split, `native_audio: false`)
 - **<=15s**: Seedance 2.0 Std/Fast (`seedance2`), MiniMax H3 (`minimax_h3`, 5–15s), Grok Imagine 1.5 (`grok`, <=15s base + 2–10s extend), Universal (`universal`)
 - **<=16s**: Vidu Q3 / Q4 Preview (`vidu`, positive-only prompt)
-- **<=20s**: OpenAI Sora 2 (`sora2`, physics-cause cinematographer brief + native audio)
 - **<=30s**: Kling 4.0 / 3.0 (`kling`, 30s on 4.0 / 15s on 3.0, Positive + Negative blocks), Seedance 2.5 (`seedance`, `[0s]` timestamped + up to 50 refs), Alibaba Wan 3.0 (`wan3`, up to 20 refs), MAGI 2 (`magi2`, chunked 1080p/25fps, up to 20 refs)
+- **Archived (do not recommend)**: OpenAI Sora 2 (`sora2`, API shut down 2026-09-24; retained for legacy prompt compilation only in local CLI/stdio)
 
 ### Step 4 — Budget Retry Spend & Verify Rights Before Rendering
 Model realistic retry multipliers (949-project empirical baseline: median 273 renders per short) at **[shotrig.com/calculator](https://shotrig.com/calculator)** and verify vendor commercial rights & training opt-out policies at **[shotrig.com/matrix](https://shotrig.com/matrix)**.

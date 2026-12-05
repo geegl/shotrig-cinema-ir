@@ -1,7 +1,7 @@
 {
   "name": "shotrig-cinema-ir",
-  "version": "1.2.0",
-  "description": "Open 8-dimension Cinema IR v1.0 JSON Schema, 4 AI video Agent Skills, and zero-dependency 12-model AI video prompt compiler + local stdio MCP server.",
+  "version": "1.2.1",
+  "description": "Open 8-dimension Cinema IR v1.0 JSON Schema, 4 AI video Agent Skills, and zero-dependency 11-active-model AI video prompt compiler + local stdio MCP server.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "shotrig-cinema-ir": {

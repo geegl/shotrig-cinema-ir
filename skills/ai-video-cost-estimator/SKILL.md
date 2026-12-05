@@ -4,7 +4,7 @@ description: Estimate realistic AI video production budgets per usable finished 
 license: MIT
 metadata:
   author: ShotRig
-  version: "1.2.0"
+  version: "1.2.1"
   homepage: "https://shotrig.com/calculator"
 ---
 

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.shotrig/cinema-ir",
   "title": "ShotRig Cinema IR Video-to-Prompt Compiler",
-  "description": "Compile 8D Cinema IR prompts across 12 AI video models, audit rights, and estimate usable-min cost.",
-  "version": "1.2.0",
+  "description": "Compile 8D Cinema IR prompts across 11 active AI video models, audit rights, and estimate cost.",
+  "version": "1.2.1",
   "websiteUrl": "https://shotrig.com/video-to-prompt",
   "repository": {
     "url": "https://github.com/geegl/shotrig-cinema-ir",

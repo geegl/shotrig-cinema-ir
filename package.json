@@ -1,8 +1,8 @@
 {
   "name": "shotrig-cinema-ir",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "mcpName": "com.shotrig/cinema-ir",
-  "description": "Open 8-dimension Cinema IR v1.0 JSON Schema, 4 Agent Skills (SKILL.md), zero-dependency local stdio MCP server, and deterministic 12-model AI video prompt compiler.",
+  "description": "Open 8-dimension Cinema IR v1.0 JSON Schema, 4 Agent Skills (SKILL.md), zero-dependency local stdio MCP server, and deterministic 11-active-model AI video prompt compiler.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://shotrig.com/video-to-prompt",
@@ -33,7 +33,6 @@
     "agent-skills",
     "mcp-server",
     "json-schema",
-    "sora-2",
     "veo-3",
     "kling-4",
     "seedance",

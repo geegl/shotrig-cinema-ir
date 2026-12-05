@@ -1,7 +1,7 @@
 {
   "name": "shotrig-cinema-ir",
-  "version": "1.2.0",
-  "description": "4 AI video Agent Skills (8D Cinema IR v1.0, 12-model prompt compiler, usable-minute cost estimator, commercial rights audit) and zero-dependency MCP server.",
+  "version": "1.2.1",
+  "description": "4 AI video Agent Skills (8D Cinema IR v1.0, 11-active-model prompt compiler, usable-minute cost estimator, commercial rights audit) and zero-dependency MCP server.",
   "author": {
     "name": "ShotRig",
     "url": "https://shotrig.com"

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use the ShotRig 8-Dimension Cinema IR v1.0 schema, 12-model prompt compiler, or empirical AI film retry-cost dataset in your research or workflow, please cite it as below."
+message: "If you use the ShotRig 8-Dimension Cinema IR v1.0 schema, 11-active-model prompt compiler, or empirical AI film retry-cost dataset in your research or workflow, please cite it as below."
 title: "ShotRig Cinema IR: Open 8-Dimension Video-to-Prompt Schema, Agent Skills, and 12-Model Prompt Compiler"
 type: software
 authors:
   - name: "Elechimp LLC (ShotRig)"
     website: "https://shotrig.com"
-version: "1.2.0"
+version: "1.2.1"
 date-released: "2026-12-03"
 license: MIT
 url: "https://shotrig.com/video-to-prompt"

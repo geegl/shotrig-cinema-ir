@@ -1,10 +1,10 @@
-# ShotRig Cinema IR v1.2 (`4 Agent Skills` · Open 8D Schema · Local & Remote MCP)
+# ShotRig Cinema IR v1.2.1 (`4 Agent Skills` · Open 8D Schema · Local & Remote MCP)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/geegl/shotrig-cinema-ir)](https://skills.sh/geegl/shotrig-cinema-ir)
 [![ShotRig Cinema IR MCP server](https://glama.ai/mcp/servers/geegl/shotrig-cinema-ir/badges/score.svg)](https://glama.ai/mcp/servers/geegl/shotrig-cinema-ir)
 
-**Open 8-Dimension Video-to-Prompt JSON Schema, 4 Agent Skills (`SKILL.md`), zero-dependency 12-model compiler CLI, and offline `stdio` + hosted Streamable HTTP MCP Server** maintained by **[ShotRig](https://shotrig.com)** — the AI cinema benchmark studio and [Video to Prompt Generator](https://shotrig.com/video-to-prompt).
+**Open 8-Dimension Video-to-Prompt JSON Schema, 4 Agent Skills (`SKILL.md`), zero-dependency 11-active-model compiler CLI, and offline `stdio` + hosted Streamable HTTP MCP Server** maintained by **[ShotRig](https://shotrig.com)** — the AI cinema benchmark studio and [Video to Prompt Generator](https://shotrig.com/video-to-prompt).
 
 > **Need automated synchronized audio + visual extraction from a raw MP4, MOV, WebM, or public YouTube URL into Cinema IR JSON?**  
 > Try the live zero-login extractor at **[shotrig.com/video-to-prompt](https://shotrig.com/video-to-prompt)** (zero video retention, browser keyframe strip, JSON/CSV shot sheet, and I2V Start-Frame + Motion pair).
@@ -31,7 +31,7 @@ Or via Claude Code self-hosted marketplace:
 
 **Included Agent Skills (`skills/`):**
 1. [`video-to-prompt`](skills/video-to-prompt/SKILL.md) — Deconstruct reference videos into 8D Cinema IR v1.0 JSON without camera drift or prop resets.
-2. [`ai-video-prompt-compiler`](skills/ai-video-prompt-compiler/SKILL.md) — Compile one Cinema IR JSON into native syntax across 12 AI video models + I2V Start-Frame/Motion pairs.
+2. [`ai-video-prompt-compiler`](skills/ai-video-prompt-compiler/SKILL.md) — Compile one Cinema IR JSON into native syntax across 11 active AI video models + I2V Start-Frame/Motion pairs.
 3. [`ai-video-cost-estimator`](skills/ai-video-cost-estimator/SKILL.md) — Estimate realistic usable-minute AI video budgets calibrated on 949 empirical AI film projects (median 273 renders/short).
 4. [`ai-video-rights-audit`](skills/ai-video-rights-audit/SKILL.md) — Audit commercial ownership, default NDA input-training opt-out, and disclosure rules across 10 AI video generators.
 
@@ -53,9 +53,9 @@ docker build -t shotrig-cinema-ir . && docker run -i --rm shotrig-cinema-ir
 
 **Exposed MCP Tools (4):**
 - `validate_cinema_ir` — validate an 8-dimension Cinema IR v1.0 JSON object.
-- `compile_video_prompt` — compile syntax-native prompts across **12 AI video models** (`universal`, `veo`, `sora2`, `kling`, `seedance2`, `seedance`, `wan3`, `minimax_h3`, `magi2`, `vidu`, `grok`, `runway`, or `all`).
+- `compile_video_prompt` — compile syntax-native prompts across **11 active AI video models** (`universal`, `veo`, `kling`, `seedance2`, `seedance`, `wan3`, `minimax_h3`, `magi2`, `vidu`, `grok`, `runway`, or `all`). Legacy `sora2` is retained as **archived-only** (excluded from `all` and recommendations; OpenAI shut down the Sora API on 2026-09-24).
 - `compile_i2v_pair` — split Cinema IR into a zero-motion static Frame-1 prompt + camera/subject motion prompt + 6-layer audio cue summary.
-- `estimate_shot_complexity` — classify `lean | mid | high_craft` tier and check single-pass duration caps across all 12 generators.
+- `estimate_shot_complexity` — classify `lean | mid | high_craft` tier and check single-pass duration caps across all 11 active generators.
 
 ### 3. As a Zero-Dependency CLI
 ```bash
@@ -70,7 +70,7 @@ node scripts/validate-and-compile.mjs examples/briefcase-handoff.cinema-ir.json 
 
 Most video-to-prompt tools only sample 5–6 static frames and emit vague prose (*"cinematic, 4k, moody lighting"*), causing camera axis flips, prop hand-swaps, character cloning, and broken audio sync across rerolls.
 
-ShotRig separates **what physically happens in the shot** (an 8-dimension intermediate representation in [`schema/cinema-ir.v1.schema.json`](schema/cinema-ir.v1.schema.json)) from **target model prompt dialect**:
+ShotRig separates **what physically happens in the shot** (an 8-dimension intermediate representation in [`schema/cinema-ir-v1.schema.json`](schema/cinema-ir-v1.schema.json), with a copyable example in [`examples/briefcase-handoff.cinema-ir.json`](examples/briefcase-handoff.cinema-ir.json)) from **target model prompt dialect**:
 
 1. `shot_sequence` — timestamped beats with max 1 primary camera move per beat
 2. `camera_optical` — dominant shot size, angle, POV, dolly parallax vs optical focal behavior
@@ -81,11 +81,10 @@ ShotRig separates **what physically happens in the shot** (an 8-dimension interm
 7. `negative_anti_drift` — negative performance locks, anti-cloning/reset rules, clean-frame deliverable
 8. `production_feasibility` — `lean | mid | high_craft` complexity tier, failure risks, model compatibility warnings
 
-## Supported 12 AI Video Model Compilers
+## Supported 11 Active AI Video Model Compilers
 
 - **Universal** (`universal`)
 - **Google Veo 3.1** (`veo`, <=8s, native audio)
-- **OpenAI Sora 2** (`sora2`, <=20s, physics-cause brief + native audio)
 - **Kling 4.0 / 3.0** (`kling`, 30s / 15s, separate Positive + Negative blocks + Omni Refs)
 - **Seedance 2.0 Standard / Fast** (`seedance2`, <=15s, up to 12 `@Image_N` refs)
 - **Seedance 2.5** (`seedance`, <=30s, `[0s]` timestamped + up to 50 `@Image_N` refs)
@@ -95,6 +94,8 @@ ShotRig separates **what physically happens in the shot** (an 8-dimension interm
 - **Vidu Q3 / Q4 Preview** (`vidu`, 1–16s, positive-only, `@1/@2` refs)
 - **Grok Imagine 1.5** (`grok`, <=15s base + 2–10s extend, 14 refs)
 - **Runway Gen-4.5** (`runway`, <=10s, Keyframe Reference + Motion split, no native audio)
+
+> **Archived / Discontinued (Local CLI & Stdio Only):** `sora2` (OpenAI Sora 2) is retained solely for archived prompt compatibility because OpenAI discontinued the Sora API on 2026-09-24. It is excluded from `all`, default recommendations, and the hosted remote MCP server (`https://shotrig.com/api/mcp`).
 
 ---
 

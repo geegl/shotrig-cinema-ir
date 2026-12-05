@@ -89,7 +89,7 @@
       "Prop duplication during handoff",
       "Involuntary mouth drift on silent close-ups"
     ],
-    "recommended_models": ["veo", "sora2", "kling", "seedance", "wan3", "magi2"],
+    "recommended_models": ["veo", "kling", "seedance", "wan3", "magi2"],
     "boundary_warnings": []
   }
 }

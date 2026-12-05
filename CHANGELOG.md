@@ -2,6 +2,13 @@
 
 All notable changes to `shotrig-cinema-ir` (`com.shotrig/cinema-ir`) are documented in this file.
 
+## [1.2.1] - 2026-12-05
+
+### Fixed
+- Fixed broken schema link in `README.md`, `CHANGELOG.md`, and `skills/video-to-prompt/SKILL.md` (`schema/cinema-ir.v1.schema.json` -> `schema/cinema-ir-v1.schema.json`).
+- Embedded full 8-dimension Cinema IR v1.0 JSON Schema properties and a copyable example (`examples/briefcase-handoff.cinema-ir.json`) directly into both hosted (`compile_cinema_ir`) and local stdio (`compile_video_prompt`, `validate_cinema_ir`, `compile_i2v_pair`, `estimate_shot_complexity`) MCP tool definitions so fresh clients can compile on first call.
+- Marked OpenAI Sora 2 (`sora2`) as **archived-only** (OpenAI discontinued the Sora API on 2026-09-24): removed `sora2` from active `TARGET_MODELS`, `all` compilation, `estimate_shot_complexity`, `recommended_models`, and hosted MCP endpoints while preserving explicit legacy prompt compilation with an `archived: true` warning in the local CLI/stdio server.
+
 ## [1.2.0] - 2026-12-03
 
 ### Added
@@ -31,6 +38,6 @@ All notable changes to `shotrig-cinema-ir` (`com.shotrig/cinema-ir`) are documen
 ## [1.0.0] - 2026-11-29
 
 ### Added
-- Initial open release of the 8-dimension ShotRig Cinema IR v1.0 JSON Schema (`schema/cinema-ir.v1.schema.json`).
+- Initial open release of the 8-dimension ShotRig Cinema IR v1.0 JSON Schema (`schema/cinema-ir-v1.schema.json`).
 - Zero-dependency 12-model CLI compiler (`scripts/validate-and-compile.mjs`) and offline `stdio` MCP server (`scripts/mcp-server.mjs`).
 - Initial `video-to-prompt` Agent Skill (`skills/video-to-prompt/SKILL.md`) and smoke test suite (`scripts/smoke-test.mjs`).

@@ -4,7 +4,7 @@ description: Audit AI video generator commercial usage rights, default input-tra
 license: MIT
 metadata:
   author: ShotRig
-  version: "1.2.0"
+  version: "1.2.1"
   homepage: "https://shotrig.com/matrix"
 ---
 

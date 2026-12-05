@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * ShotRig Cinema IR v1.0 — Zero-Dependency Validator & 12-Model Deterministic Compiler
+ * ShotRig Cinema IR v1.0 — Zero-Dependency Validator & 11-Active-Model Deterministic Compiler
+ * (+ archived Sora 2 prompt compilation for legacy reference only; OpenAI shut down Sora API on 2026-09-24)
  * Spec & live zero-login Video to Prompt tool: https://shotrig.com/video-to-prompt
  *
  * Usage:
  *   node scripts/validate-and-compile.mjs examples/briefcase-handoff.cinema-ir.json [model]
- *   Models: all | universal | veo | sora2 | kling | seedance2 | seedance | wan3 | minimax_h3 | magi2 | vidu | grok | runway
+ *   Active models: all | universal | veo | kling | seedance2 | seedance | wan3 | minimax_h3 | magi2 | vidu | grok | runway
+ *   Archived only: sora2 (excluded from "all" and recommendations)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +15,6 @@ import path from 'node:path';
 export const TARGET_MODELS = [
   'universal',
   'veo',
-  'sora2',
   'kling',
   'seedance2',
   'seedance',
@@ -24,6 +25,9 @@ export const TARGET_MODELS = [
   'grok',
   'runway',
 ];
+
+export const ARCHIVED_MODELS = ['sora2'];
+export const ALL_COMPILABLE_MODELS = [...TARGET_MODELS, ...ARCHIVED_MODELS];
 
 export function validateCinemaIR(ir) {
   const errors = [];
@@ -104,14 +108,18 @@ export function compileCinemaIRForModel(ir, model) {
       };
     }
     case 'sora2': {
-      if (ir.duration_sec > 20) warnings.push('OpenAI Sora 2 caps single clips at <=20s; chain with extension.');
+      warnings.unshift(
+        'ARCHIVED MODEL (API shut down 2026-09-24): Retained for legacy prompt reference only. Do not recommend for new renders; use Veo 3.1, Kling 4.0, Seedance 2.5, or Wan 3.0.',
+      );
+      if (ir.duration_sec > 20) warnings.push('OpenAI Sora 2 capped single clips at <=20s.');
       const physicalFlow = ir.shot_sequence
         .map((b) => `${b.time_range}: ${b.camera_motion}; physical action and cause-effect: ${b.primary_action}, resolving into ${b.transition_out}.`)
         .join(' ');
       return {
         model,
-        label: 'OpenAI Sora 2',
-        prompt: `Cinematographer Shot Brief (${ir.aspect_ratio}, ${Math.min(ir.duration_sec, 20)}s, OpenAI Sora 2).\nSubject & Continuity: ${stateLocks}.\nAction & Physical Causality: ${physicalFlow}\nEnvironment & Landmarks: ${(ir.spatial_topology.spatial_landmarks || []).join('; ')}; ${ir.spatial_topology.screen_direction} (${ir.spatial_topology.axis_side}).\nCamera & Lens: ${ir.camera_optical.shot_size_dominant}, ${ir.camera_optical.angle}, ${ir.camera_optical.optical_behavior}; ${ir.camera_optical.camera_motion_rule}.\nLighting & Synchronized Sound: ${ir.lighting_surface.key_light_motivation}; ${ir.lighting_surface.color_palette_anchor}. ${audioSummary}\nClean-Frame Guardrails: ${negativeBlock}.`,
+        label: 'OpenAI Sora 2 (Archived — API shut down 2026-09-24)',
+        archived: true,
+        prompt: `Cinematographer Shot Brief (${ir.aspect_ratio}, ${Math.min(ir.duration_sec, 20)}s, OpenAI Sora 2 [Archived]).\nSubject & Continuity: ${stateLocks}.\nAction & Physical Causality: ${physicalFlow}\nEnvironment & Landmarks: ${(ir.spatial_topology.spatial_landmarks || []).join('; ')}; ${ir.spatial_topology.screen_direction} (${ir.spatial_topology.axis_side}).\nCamera & Lens: ${ir.camera_optical.shot_size_dominant}, ${ir.camera_optical.angle}, ${ir.camera_optical.optical_behavior}; ${ir.camera_optical.camera_motion_rule}.\nLighting & Synchronized Sound: ${ir.lighting_surface.key_light_motivation}; ${ir.lighting_surface.color_palette_anchor}. ${audioSummary}\nClean-Frame Guardrails: ${negativeBlock}.`,
         warnings,
       };
     }
@@ -280,7 +288,6 @@ export function estimateShotComplexity(ir) {
     minimax_h3: 15,
     grok: 15,
     vidu: 16,
-    sora2: 20,
     kling: 30,
     seedance: 30,
     wan3: 30,
@@ -308,7 +315,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const inputFile = process.argv[2];
   const requestedModel = process.argv[3] || 'all';
   if (!inputFile) {
-    console.error('Usage: node scripts/validate-and-compile.mjs <file.cinema-ir.json> [all|veo|sora2|kling|...]');
+    console.error('Usage: node scripts/validate-and-compile.mjs <file.cinema-ir.json> [all|veo|kling|seedance|wan3|...]');
     process.exit(1);
   }
   const ir = JSON.parse(fs.readFileSync(path.resolve(inputFile), 'utf8'));
